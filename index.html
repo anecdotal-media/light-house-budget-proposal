@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<title>Anecdotal × The Light House — Collateral Refresh Proposal</title>
+<meta property="og:title" content="Anecdotal × The Light House — Collateral Refresh Proposal">
+<meta property="og:description" content="A refreshed collateral system for the people and families who depend on The Light House.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#FFFCE8; --cream-soft:#F7F4E1; --cream-deep:#EAE6D1;
+  --ink:#000000; --terra:#CC5033; --sage:#5A9567; --azure:#077CAA;
+  --rule:rgba(0,0,0,0.14);
+  --sans:"Funnel Display", system-ui, -apple-system, sans-serif;
+  --serif:"Libre Caslon Text", "Cormorant Garamond", Georgia, serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.slide{position:relative;width:100%;min-height:100vh;padding:clamp(48px,7vw,96px) clamp(40px,8vw,120px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:var(--cream);}
+.slide--dark{background:var(--ink);color:var(--cream);}
+.slide--terra{background:var(--terra);color:var(--cream);}
+.slide--azure{background:var(--azure);color:var(--cream);}
+.slide--sage{background:var(--sage);color:var(--cream);}
+.slide-num{position:absolute;top:28px;right:36px;font-size:11px;letter-spacing:0.12em;opacity:0.35;font-family:var(--sans);}
+.slide-footer{position:absolute;bottom:28px;left:clamp(40px,8vw,120px);right:clamp(40px,8vw,120px);display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:0.1em;opacity:0.4;}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;opacity:0.55;margin-bottom:20px;}
+.slide--dark .eyebrow,.slide--terra .eyebrow,.slide--azure .eyebrow,.slide--sage .eyebrow{opacity:0.7;}
+.display{font-size:clamp(40px,6vw,76px);font-weight:300;line-height:1.04;letter-spacing:-0.015em;}
+.display-sm{font-size:clamp(28px,4vw,46px);font-weight:300;line-height:1.1;letter-spacing:-0.01em;}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;}
+.display .serif,.display-sm .serif{color:inherit;}
+.body{font-size:16px;line-height:1.7;font-weight:300;max-width:560px;opacity:0.8;margin-top:22px;}
+.body-wide{max-width:760px;}
+.rule{width:52px;height:2px;background:currentColor;opacity:0.5;margin:28px 0;}
+.wordmark{display:flex;align-items:center;gap:12px;}
+.wordmark-client{font-size:13px;font-weight:400;letter-spacing:0.06em;opacity:0.6;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px;align-items:start;}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;}
+.card{background:var(--cream-soft);padding:34px 30px;position:relative;overflow:hidden;}
+.slide--dark .card,.slide--terra .card,.slide--azure .card,.slide--sage .card{background:rgba(255,252,232,0.10);}
+.card--accent-top::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--terra);}
+.card-num{font-family:var(--serif);font-style:italic;font-size:42px;color:var(--terra);opacity:0.85;line-height:1;margin-bottom:14px;}
+.slide--dark .card-num,.slide--terra .card-num,.slide--azure .card-num,.slide--sage .card-num{color:var(--cream);opacity:0.6;}
+.card-title{font-size:19px;font-weight:500;margin-bottom:10px;line-height:1.2;}
+.card-body{font-size:13.5px;line-height:1.65;font-weight:300;opacity:0.78;}
+.deliverable-list{list-style:none;display:flex;flex-direction:column;}
+.deliverable-list li{padding:13px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:3px;}
+.slide--dark .deliverable-list li,.slide--terra .deliverable-list li,.slide--azure .deliverable-list li,.slide--sage .deliverable-list li{border-color:rgba(255,252,232,0.18);}
+.deliverable-list li:last-child{border-bottom:none;}
+.d-title{font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;line-height:1.3;}
+.d-title::before{content:'';display:inline-block;width:14px;height:2px;background:var(--terra);flex-shrink:0;}
+.slide--dark .d-title::before,.slide--terra .d-title::before,.slide--azure .d-title::before,.slide--sage .d-title::before{background:var(--cream);}
+.d-body{font-size:13px;font-weight:300;line-height:1.6;padding-left:24px;opacity:0.72;}
+.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:44px;}
+.metric{background:rgba(255,252,232,0.08);padding:28px 24px;}
+.metric-value{font-size:42px;line-height:1;margin-bottom:8px;font-weight:300;}
+.metric-label{font-size:12px;opacity:0.7;line-height:1.45;font-weight:300;}
+.quote-block{border-left:3px solid var(--cream);padding-left:24px;margin-top:36px;opacity:0.92;}
+.quote-text{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.5;}
+.quote-attr{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.6;margin-top:14px;font-family:var(--sans);}
+.phase-list{display:flex;flex-direction:column;margin-top:20px;}
+.phase-item{display:grid;grid-template-columns:1fr;gap:6px;padding:22px 0;border-top:1px solid var(--rule);}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:32px;}
+.price-card{background:var(--cream-soft);padding:34px 30px;position:relative;}
+.price-tier{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;opacity:0.6;margin-bottom:14px;}
+.price-amount{font-size:40px;line-height:1;margin-bottom:6px;font-weight:300;}
+.price-sub{font-size:12.5px;opacity:0.6;margin-bottom:18px;}
+.price-rule{height:1px;background:var(--rule);margin:16px 0;}
+.price-items{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.price-items li{font-size:13px;line-height:1.5;padding-left:18px;position:relative;font-weight:300;}
+.price-items li::before{content:'\2192';position:absolute;left:0;color:var(--terra);}
+.price-note{font-size:12px;opacity:0.6;margin-top:18px;line-height:1.5;max-width:640px;}
+.cta-link{display:inline-block;border:1.5px solid currentColor;color:inherit;font-size:14px;font-weight:500;letter-spacing:0.03em;padding:14px 32px;text-decoration:none;border-radius:999px;transition:transform .2s ease;}
+.cta-link:hover{transform:translateY(-2px);}
+.cover{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(48px,7vw,96px) clamp(40px,6vw,80px);}
+.cover-eyebrow{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.6;margin-bottom:8px;}
+.cover-headline{font-size:clamp(46px,7vw,86px);font-weight:300;line-height:1.02;letter-spacing:-0.02em;}
+.cover-sub{font-size:17px;font-weight:300;opacity:0.72;margin-top:22px;max-width:600px;line-height:1.6;}
+.cover-meta-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.5;margin-bottom:6px;}
+.cover-meta-title{font-size:22px;line-height:1.1;margin-bottom:4px;}
+.cover-meta-date{font-size:12px;opacity:0.55;}
+[data-reveal]{opacity:1;transform:none;}
+.js-loaded [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);}
+.js-loaded [data-reveal].is-visible{opacity:1;transform:translateY(0);}
+.js-loaded [data-reveal][data-delay="1"]{transition-delay:.12s;}
+.js-loaded [data-reveal][data-delay="2"]{transition-delay:.24s;}
+.js-loaded [data-reveal][data-delay="3"]{transition-delay:.36s;}
+.js-loaded [data-reveal][data-delay="4"]{transition-delay:.48s;}
+.js-loaded [data-reveal][data-delay="5"]{transition-delay:.60s;}
+.js-loaded [data-reveal][data-delay="6"]{transition-delay:.72s;}
+.js-loaded [data-reveal][data-delay="7"]{transition-delay:.84s;}
+.js-loaded .rule[data-reveal]{transform:none;width:0;transition:opacity .9s,width .5s cubic-bezier(.16,1,.3,1);}
+.js-loaded .rule[data-reveal].is-visible{width:52px;}
+@media (max-width:760px){
+  .slide{padding:56px 26px;min-height:auto;}
+  .card-grid,.price-grid,.metric-strip,.two-col{grid-template-columns:1fr !important;}
+  .display{font-size:38px;}.display-sm{font-size:28px;}
+  .slide-footer{position:static;margin-top:40px;}
+  .cover{padding:52px 26px;}
+  .cover-headline{font-size:clamp(34px,9vw,52px);}
+  .cover-eyebrow,.cover-sub,.cover-headline,.cover-meta-title{overflow-wrap:break-word;}
+}
+@media (prefers-reduced-motion:reduce){
+  .js-loaded [data-reveal]{opacity:1!important;transform:none!important;transition:none!important;}
+}
+@media print{
+  @page{size:letter landscape;margin:0;}
+  .slide,.cover{min-height:100vh;height:100vh;overflow:hidden;padding:4vh 6vw;page-break-after:always;justify-content:flex-start;}
+  .cover{justify-content:space-between;padding:5vh 6vw;}
+  .slide:last-child,.cover:last-child{page-break-after:avoid;}
+  .slide-footer{display:none;}
+  .eyebrow{margin-bottom:10px;}
+  .display{font-size:40px;line-height:1.05;}
+  .display-sm{font-size:31px;}
+  .body{margin-top:12px;font-size:13px;}
+  .rule{margin:14px 0;}
+  .card-grid,.metric-strip,.price-grid{margin-top:20px;}
+  .card{padding:18px 22px;}
+  .card-num{font-size:30px;margin-bottom:6px;}
+  .metric{padding:16px 20px;}
+  .metric-value{font-size:30px;}
+  .quote-block{margin-top:18px;}
+  .quote-text{font-size:17px;}
+  .price-card{padding:20px 24px;}
+  .price-amount{font-size:30px;}
+  .price-items{gap:6px;}
+  [data-reveal]{opacity:1 !important;transform:none !important;}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 01 — COVER -->
+<div class="cover slide--terra">
+  <div class="wordmark" data-reveal>
+    <svg role="img" aria-label="Anecdotal" height="18" viewBox="0 0 142 28" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#ca)"><path fill="rgba(255,252,232,0.55)" d="m28.834 19.95-7.146 7.117v-13.5l7.146-6.15V19.95ZM15.797 6.901v12.983h5.107V13.21l7.33-6.308H15.797Zm-8.972 6.665v13.5l7.146-7.116V7.416l-7.146 6.15ZM.935 6.901v12.983H6.04V13.21l7.33-6.308H.934Zm32.955 6.506c0-4.002 2.983-6.753 6.51-6.753 1.454 0 2.884.492 3.772 1.425l.024-1.179h3.452v13.014h-3.452l-.024-1.179c-.888.933-2.318 1.424-3.773 1.424-3.526 0-6.509-2.75-6.509-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.131 1.252-3.131 3.217 0 1.964 1.331 3.216 3.131 3.216ZM54.946 6.58c3.55 0 5.72 2.162 5.72 5.648v7.686H56.77v-7.538c0-1.4-.666-2.186-1.824-2.186-1.16 0-1.825.786-1.825 2.186v7.538h-3.896v-7.686c0-3.486 2.17-5.647 5.72-5.647Zm6.73 6.876c0-4.1 2.959-6.875 6.756-6.875 3.575 0 6.854 2.43 6.312 7.882H65.35c.37 1.547 1.627 2.48 3.353 2.48 1.38 0 2.564-.59 3.526-1.793l2.515 2.087c-1.455 1.916-3.526 2.996-6.115 2.996-4.167 0-6.953-2.8-6.953-6.777Zm9.468-1.67c-.296-1.326-1.282-2.062-2.737-2.062-1.479 0-2.589.81-3.008 2.062h5.745Zm4.339 1.645c0-4.002 2.885-6.703 6.928-6.703.592 0 1.282.05 2.047.147v3.512a13.837 13.837 0 0 0-1.603-.123c-2.268 0-3.476 1.326-3.476 3.168 0 1.841 1.208 3.142 3.476 3.142.444 0 1.011-.049 1.603-.122v3.535c-.765.098-1.455.148-2.047.148-4.043 0-6.928-2.701-6.928-6.704ZM85 13.407c0-4.002 2.983-6.753 6.509-6.753 1.282 0 2.515.369 3.427 1.105a63.42 63.42 0 0 1-.074-3.118V.933h3.896v18.98h-3.452l-.025-1.178c-.887.933-2.317 1.424-3.772 1.424-3.526 0-6.51-2.75-6.51-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.132 1.252-3.132 3.217 0 1.964 1.332 3.216 3.132 3.216Zm7.889-3.192c0-4.002 3.107-6.85 6.978-6.85 3.871 0 6.977 2.848 6.977 6.85 0 4.003-3.106 6.851-6.977 6.851-3.871 0-6.978-2.848-6.978-6.85Zm6.978 3.242c1.75 0 3.082-1.302 3.082-3.241 0-1.94-1.332-3.242-3.082-3.242-1.751 0-3.082 1.302-3.082 3.242s1.331 3.24 3.082 3.24Zm8.925-6.286h-1.554V6.9h1.554V3.56l3.895-1.252V6.9h1.578v3.487h-1.578l-.024 9.527h-3.896l.025-9.527Zm5.868 3.02c0-4.002 2.983-6.753 6.509-6.753 1.455 0 2.885.492 3.772 1.425l.025-1.179h3.452v13.014h-3.452l-.025-1.179c-.887.933-2.317 1.424-3.772 1.424-3.526 0-6.509-2.75-6.509-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.132 1.252-3.132 3.217 0 1.964 1.332 3.216 3.132 3.216ZM137.17.933h3.896v18.98h-3.896V.934Z"/><path fill="#CC5033" d="m28.834 19.95-7.146 7.117v-13.5l7.146-6.15V19.95ZM15.797 6.901v12.983h5.107V13.21l7.33-6.308H15.797Zm-8.972 6.665v13.5l7.146-7.116V7.416l-7.146 6.15ZM.935 6.901v12.983H6.04V13.21l7.33-6.308H.934Z"/></g><defs><clipPath id="ca"><path fill="#fff" d="M0 0h142v28H0z"/></clipPath></defs></svg>
+    <span class="wordmark-client" style="border-left:1px solid rgba(255,252,232,0.4);padding-left:12px;">for The Light House</span>
+  </div>
+  <div>
+    <div class="cover-eyebrow" data-reveal data-delay="1">Brand Collateral Refresh · Niantic, Connecticut</div>
+    <div class="cover-headline" data-reveal data-delay="2">The care is extraordinary.<br>The materials should be <span class="serif">too.</span></div>
+    <div class="cover-sub" data-reveal data-delay="3">A refreshed collateral system for the families, caregivers, school districts, and donors who depend on The Light House — built with the same dignity as the work itself.</div>
+  </div>
+  <div data-reveal data-delay="4">
+    <div class="cover-meta-label">Prepared for</div>
+    <div class="cover-meta-title">The Light House</div>
+    <div class="cover-meta-date">July 2026 · Confidential</div>
+  </div>
+</div>
+
+<!-- SLIDE 02 — THE STARTING POINT -->
+<div class="slide">
+  <div class="slide-num">02</div>
+  <div class="eyebrow" data-reveal>The Starting Point</div>
+  <div class="display" data-reveal data-delay="1">A strong foundation.<br>Ready to <span class="serif">build on.</span></div>
+  <div class="rule" data-reveal data-delay="2"></div>
+  <div class="body body-wide" data-reveal data-delay="3">This isn't a rebrand. You already have the logo, the palette, the brand guide — and decades of real, dignified work behind them. The opportunity is to make the collateral finally match the quality of the care.</div>
+  <div style="margin-top:44px;max-width:680px;" data-reveal data-delay="3">
+    <div class="eyebrow">What's already strong</div>
+    <ul class="deliverable-list" style="margin-top:14px;">
+      <li><div class="d-title">A comprehensive range of programs</div><div class="d-body">Special education, transition services, adult day services, employment supports, assistive technology, and community-based services — real depth to tell.</div></li>
+      <li><div class="d-title">An established brand foundation</div><div class="d-body">Existing logo, color palette, and brand identity guide give us the ground to build on — no starting from zero.</div></li>
+      <li><div class="d-title">A mission that earns trust</div><div class="d-body">Dignified, high-quality care for the people and families who depend on you. The story is here; the materials just need to carry it.</div></li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
+</div>
+
+<!-- SLIDE 03 — WHAT WE SEE -->
+<div class="slide slide--azure">
+  <div class="slide-num">03</div>
+  <div class="eyebrow" data-reveal>What We See</div>
+  <div class="display-sm" data-reveal data-delay="1">Expert care, presented like <span class="serif">everyone else's.</span></div>
+  <div class="rule" data-reveal data-delay="2"></div>
+  <div class="body body-wide" data-reveal data-delay="3">The work is anything but generic — but too often the materials that carry it are. That's the gap worth closing: not a reputation problem, a presentation one. The best possible starting point.</div>
+  <div class="card-grid" style="grid-template-columns:repeat(3,1fr);margin-top:40px;">
+    <div class="card" data-reveal data-delay="2"><div class="card-num">01</div><div class="card-title">Pieces that don't add up to a system</div><div class="card-body">Brochures, one-pagers, and handouts made at different times, by different hands — no single voice or look holding them together.</div></div>
+    <div class="card" data-reveal data-delay="3"><div class="card-num">02</div><div class="card-title">Imagery that feels borrowed</div><div class="card-body">Stock and staged photos can't show the actual warmth of your programs — and families can tell the difference instantly.</div></div>
+    <div class="card" data-reveal data-delay="4"><div class="card-num">03</div><div class="card-title">One message for very different readers</div><div class="card-body">A family, a school district, and a donor each need something different. Right now they mostly get the same page.</div></div>
+  </div>
+  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
+</div>
+
+<!-- SLIDE 04 — OPPORTUNITY -->
+<div class="slide">
+  <div class="slide-num">04</div>
+  <div class="eyebrow" data-reveal>Where We See Opportunity</div>
+  <div class="display-sm" data-reveal data-delay="1">Three ways to make it <span class="serif">unmistakably yours.</span></div>
+  <div class="rule" data-reveal data-delay="2"></div>
+  <div class="card-grid">
+    <div class="card card--accent-top" data-reveal data-delay="2"><div class="card-num">01</div><div class="card-title">A distinctive system, not generic-nonprofit</div><div class="card-body">Bring your existing brand to life with real craft — a collateral system that looks and feels like The Light House and no one else.</div></div>
+    <div class="card card--accent-top" data-reveal data-delay="3"><div class="card-num">02</div><div class="card-title">Collateral mapped to your audiences</div><div class="card-body">Families, caregivers, school districts, and donors each meet the right piece, with the right message, at the right moment.</div></div>
+    <div class="card card--accent-top" data-reveal data-delay="4"><div class="card-num">03</div><div class="card-title">Real documentary photography as the soul</div><div class="card-body">Natural images of actual program life — the single thing that makes materials feel true, and the thing we'll art-direct end to end.</div></div>
+  </div>
+  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
+</div>
+
+<!-- SLIDE 05 — STRATEGIC SHIFT -->
+<div class="slide slide--dark">
+  <div class="slide-num">05</div>
+  <div class="eyebrow" data-reveal>The Strategic Shift</div>
+  <div class="display" data-reveal data-delay="1">Trust is earned<br>before anyone <span class="serif">walks in.</span></div>
+  <div class="rule" data-reveal data-delay="2"></div>
+  <div class="body body-wide" data-reveal data-delay="3">For a family weighing where to turn for a child or an adult they love, the first brochure or rack card is the first handshake. For disability services, those materials have to carry two things at once — warmth and competence — in the same glance. The shift we're proposing is small to say and big to feel: from printing brochures to building a collateral system that earns trust on contact.</div>
+  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
+</div>
+
+<!-- SLIDE 06 — WHAT WE'RE PROPOSING -->
+<div class="slide">
+  <div class="slide-num">06</div>
+  <div class="eyebrow" data-reveal>What We're Proposing</div>
+  <div class="display-sm" data-reveal data-delay="1">Three pillars. <span class="serif">One system.</span></div>
+  <div class="rule" data-reveal data-delay="2"></div>
+  <div class="body" data-reveal data-delay="3">Every deliverable flows from strategy first — understanding your organization, voice, programs, and audiences before a single layout is drawn.</div>
+  <div class="card-grid" data-reveal data-delay="3">
+    <div class="card"><div class="card-num">01</div><div class="card-title">Strategy & Audience Mapping</div><div class="card-body">Review existing collateral, refine messaging and copy, and map each audience — families, caregivers, districts, donors — to the pieces that serve them.</div></div>
+    <div class="card"><div class="card-num">02</div><div class="card-title">Refreshed Collateral System</div><div class="card-body">Brochures, program one-pagers, rack cards, a pocket folder with inserts, and outreach materials — one coherent, distinctive system.</div></div>
+    <div class="card"><div class="card-num">03</div><div class="card-title">Templates & Photography Art Direction</div><div class="card-body">Editable templates your team keeps using, plus the visual approach, photographer brief, and on-shoot direction for documentary imagery.</div></div>
+  </div>
+  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
+</div>
+
+<!-- SLIDE 07 — OUR APPROACH -->
+<div class="slide slide--sage">
+  <div class="slide-num">07</div>
+  <div class="eyebrow" data-reveal>Our Approach</div>
+  <div class="display-sm" data-reveal data-delay="1">We lead with <span class="serif">strategy.</span></div>
+  <div class="rule" data-reveal data-delay="2"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;" data-reveal data-delay="2">
+    <div style="flex:1;min-width:120px;border-top:2px solid rgba(255,252,232,0.5);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Step 01</div><div style="font-size:20px;margin-top:4px;">Immerse</div><div style="font-size:12.5px;opacity:0.75;margin-top:6px;line-height:1.5;">Understand your voice, programs, and audiences.</div></div>
+    <div style="flex:1;min-width:120px;border-top:2px solid rgba(255,252,232,0.5);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Step 02</div><div style="font-size:20px;margin-top:4px;">Frame</div><div style="font-size:12.5px;opacity:0.75;margin-top:6px;line-height:1.5;">Set the creative framework and copy direction.</div></div>
+    <div style="flex:1;min-width:120px;border-top:2px solid rgba(255,252,232,0.5);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Step 03</div><div style="font-size:20px;margin-top:4px;">Design</div><div style="font-size:12.5px;opacity:0.75;margin-top:6px;line-height:1.5;">Build the collateral system and direct the photography.</div></div>
+    <div style="flex:1;min-width:120px;border-top:2px solid rgba(255,252,232,0.5);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Step 04</div><div style="font-size:20px;margin-top:4px;">Equip</div><div style="font-size:12.5px;opacity:0.75;margin-top:6px;line-height:1.5;">Hand off editable templates your team owns.</div></div>
+  </div>
+  <div class="two-col" style="margin-top:40px;gap:40px;" data-reveal data-delay="3">
+    <ul class="deliverable-list">
+      <li><div class="d-title">Documentary photography direction</div><div class="d-body">We define the visual approach, brief the photographer, and direct on-shoot — so real program life, not stock, becomes the visual foundation.</div></li>
+      <li><div class="d-title">Copy refinement, not filler</div><div class="d-body">Sharpen the words already working; replace the generic. Every line earns warmth, clarity, and dignity.</div></li>
+    </ul>
+    <ul class="deliverable-list">
+      <li><div class="d-title">Design as a trust signal</div><div class="d-body">Warmth and credibility treated as design constraints, not afterthoughts.</div></li>
+      <li><div class="d-title">Built for independence</div><div class="d-body">Templates and a simple system your internal team can carry forward without us.</div></li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
+</div>
+
+<!-- SLIDE 08 — WHY ANECDOTAL -->
+<div class="slide slide--dark">
+  <div class="slide-num">08</div>
+  <div class="eyebrow" data-reveal>Why Anecdotal</div>
+  <div class="display-sm" data-reveal data-delay="1">We've built the exact thing<br>you're asking for — <span class="serif">at scale.</span></div>
+  <div class="rule" data-reveal data-delay="2"></div>
+  <div class="body body-wide" data-reveal data-delay="3">For the U.S. Naval Sea Cadets — a large youth nonprofit — we led a complete brand refresh and built branding and media-training materials for 500+ regional locations: physical collateral, print, and templates each unit still uses today.</div>
+  <div class="metric-strip" style="grid-template-columns:repeat(3,1fr);" data-reveal data-delay="3">
+    <div class="metric"><div class="metric-value">500+</div><div class="metric-label">Regional locations equipped with branding &amp; media-training materials (Sea Cadets)</div></div>
+    <div class="metric"><div class="metric-value">160+</div><div class="metric-label">Media outlets — including AP and Yahoo Finance</div></div>
+    <div class="metric"><div class="metric-value">$800K</div><div class="metric-label">Funding increase from the U.S. Navy following the refresh</div></div>
+  </div>
+  <div class="body body-wide" data-reveal data-delay="4" style="margin-top:30px;">And when storytelling drives the ask: our documentary-style film for the Texas Hearing Institute lifted annual donations <strong style="font-weight:600;">+45.2% in year one</strong> and another <strong style="font-weight:600;">+18.7% the next</strong> — proof that real, dignified imagery moves the audiences you care about.</div>
+  <div class="quote-block" data-reveal data-delay="4">
+    <div class="quote-text">"Thanks to their moving and impactful videos, we have raised substantially more money during the past two years."</div>
+    <div class="quote-attr">Mary Collins Raun — Director of Development &amp; Marketing, Texas Hearing Institute</div>
+  </div>
+  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
+</div>
+
+<!-- SLIDE 09 — THE ENGAGEMENT -->
+<div class="slide">
+  <div class="slide-num">09</div>
+  <div class="eyebrow" data-reveal>The Engagement · Kickoff now</div>
+  <div class="display-sm" data-reveal data-delay="1">Phased to start smart, <span class="serif">scale with confidence.</span></div>
+  <div class="rule" data-reveal data-delay="2"></div>
+  <div class="body" data-reveal data-delay="3">A two-phase engagement so we prove the thinking before committing to the full build — with a clear total up front.</div>
+  <div class="price-grid" data-reveal data-delay="3">
+    <div class="price-card">
+      <div class="price-tier">Phase 1 · Discovery &amp; Strategy</div>
+      <div class="price-amount">$6,500</div>
+      <div class="price-sub">Discovery, Strategy &amp; Creative Framework</div>
+      <div class="price-rule"></div>
+      <ul class="price-items">
+        <li>Collateral &amp; brand-asset review</li>
+        <li>Audience mapping — families, caregivers, districts, donors</li>
+        <li>Messaging &amp; copy refinement</li>
+        <li>Creative framework + photography art-direction guide</li>
+      </ul>
+    </div>
+    <div class="price-card" style="background:var(--ink);color:var(--cream);">
+      <div class="price-tier" style="opacity:0.7;">Phase 2 · Build &amp; Equip</div>
+      <div class="price-amount">$11,500</div>
+      <div class="price-sub" style="opacity:0.7;">Collateral System, Templates &amp; Art Direction</div>
+      <div class="price-rule" style="background:rgba(255,252,232,0.16);"></div>
+      <ul class="price-items">
+        <li>Refreshed suite: brochure, program one-pagers, rack cards</li>
+        <li>Pocket folder + inserts, outreach materials</li>
+        <li>Editable templates your internal team owns</li>
+        <li>Photographer brief + on-shoot creative direction</li>
+      </ul>
+    </div>
+  </div>
+  <div style="display:flex;align-items:baseline;gap:14px;margin-top:26px;" data-reveal data-delay="4">
+    <span style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;opacity:0.6;">Total agency fee</span>
+    <span style="font-size:30px;font-weight:300;">$18,000</span>
+  </div>
+  <div class="price-note" data-reveal data-delay="4">Excludes printing/production hard costs and photographer fees, which are sourced separately — creative vision and art direction are included in this engagement. Open to adjusting scope and phasing to fit your timeline.</div>
+  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
+</div>
+
+<!-- SLIDE 10 — CLOSING CTA -->
+<div class="cover slide--dark">
+  <div class="wordmark" data-reveal>
+    <svg role="img" aria-label="Anecdotal" height="18" viewBox="0 0 142 28" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cb)"><path fill="rgba(255,252,232,0.5)" d="m28.834 19.95-7.146 7.117v-13.5l7.146-6.15V19.95ZM15.797 6.901v12.983h5.107V13.21l7.33-6.308H15.797Zm-8.972 6.665v13.5l7.146-7.116V7.416l-7.146 6.15ZM.935 6.901v12.983H6.04V13.21l7.33-6.308H.934Zm32.955 6.506c0-4.002 2.983-6.753 6.51-6.753 1.454 0 2.884.492 3.772 1.425l.024-1.179h3.452v13.014h-3.452l-.024-1.179c-.888.933-2.318 1.424-3.773 1.424-3.526 0-6.509-2.75-6.509-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.131 1.252-3.131 3.217 0 1.964 1.331 3.216 3.131 3.216ZM54.946 6.58c3.55 0 5.72 2.162 5.72 5.648v7.686H56.77v-7.538c0-1.4-.666-2.186-1.824-2.186-1.16 0-1.825.786-1.825 2.186v7.538h-3.896v-7.686c0-3.486 2.17-5.647 5.72-5.647Zm6.73 6.876c0-4.1 2.959-6.875 6.756-6.875 3.575 0 6.854 2.43 6.312 7.882H65.35c.37 1.547 1.627 2.48 3.353 2.48 1.38 0 2.564-.59 3.526-1.793l2.515 2.087c-1.455 1.916-3.526 2.996-6.115 2.996-4.167 0-6.953-2.8-6.953-6.777Zm9.468-1.67c-.296-1.326-1.282-2.062-2.737-2.062-1.479 0-2.589.81-3.008 2.062h5.745Zm4.339 1.645c0-4.002 2.885-6.703 6.928-6.703.592 0 1.282.05 2.047.147v3.512a13.837 13.837 0 0 0-1.603-.123c-2.268 0-3.476 1.326-3.476 3.168 0 1.841 1.208 3.142 3.476 3.142.444 0 1.011-.049 1.603-.122v3.535c-.765.098-1.455.148-2.047.148-4.043 0-6.928-2.701-6.928-6.704ZM85 13.407c0-4.002 2.983-6.753 6.509-6.753 1.282 0 2.515.369 3.427 1.105a63.42 63.42 0 0 1-.074-3.118V.933h3.896v18.98h-3.452l-.025-1.178c-.887.933-2.317 1.424-3.772 1.424-3.526 0-6.51-2.75-6.51-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.132 1.252-3.132 3.217 0 1.964 1.332 3.216 3.132 3.216Zm7.889-3.192c0-4.002 3.107-6.85 6.978-6.85 3.871 0 6.977 2.848 6.977 6.85 0 4.003-3.106 6.851-6.977 6.851-3.871 0-6.978-2.848-6.978-6.85Zm6.978 3.242c1.75 0 3.082-1.302 3.082-3.241 0-1.94-1.332-3.242-3.082-3.242-1.751 0-3.082 1.302-3.082 3.242s1.331 3.24 3.082 3.24Zm8.925-6.286h-1.554V6.9h1.554V3.56l3.895-1.252V6.9h1.578v3.487h-1.578l-.024 9.527h-3.896l.025-9.527Zm5.868 3.02c0-4.002 2.983-6.753 6.509-6.753 1.455 0 2.885.492 3.772 1.425l.025-1.179h3.452v13.014h-3.452l-.025-1.179c-.887.933-2.317 1.424-3.772 1.424-3.526 0-6.509-2.75-6.509-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.132 1.252-3.132 3.217 0 1.964 1.332 3.216 3.132 3.216ZM137.17.933h3.896v18.98h-3.896V.934Z"/><path fill="#CC5033" d="m28.834 19.95-7.146 7.117v-13.5l7.146-6.15V19.95ZM15.797 6.901v12.983h5.107V13.21l7.33-6.308H15.797Zm-8.972 6.665v13.5l7.146-7.116V7.416l-7.146 6.15ZM.935 6.901v12.983H6.04V13.21l7.33-6.308H.934Z"/></g><defs><clipPath id="cb"><path fill="#fff" d="M0 0h142v28H0z"/></clipPath></defs></svg>
+  </div>
+  <div>
+    <div class="cover-eyebrow" data-reveal data-delay="1">Next Step</div>
+    <div class="cover-headline" data-reveal data-delay="2">Let's make the materials<br>match the <span class="serif">mission.</span></div>
+    <div class="cover-sub" data-reveal data-delay="3">A refreshed collateral system your team will be proud to hand to every family, district, and donor — and able to keep using long after we're done.</div>
+    <div style="margin-top:32px;" data-reveal data-delay="4">
+      <a class="cta-link" href="https://anecdotal.media" target="_blank" rel="noopener">See Our Work →</a>
+    </div>
+  </div>
+  <div data-reveal data-delay="4">
+    <div class="cover-meta-label">Prepared by</div>
+    <div class="cover-meta-title">Ryan McNeill · Anecdotal Media</div>
+    <div class="cover-meta-date">anecdotal.media</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  try{
+    document.documentElement.classList.add('js-loaded');
+    var els=document.querySelectorAll('[data-reveal]');
+    if(!els.length)return;
+    var coverEls=document.querySelectorAll('.cover [data-reveal]');
+    setTimeout(function(){coverEls.forEach(function(el){el.classList.add('is-visible');});},100);
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});
+    },{threshold:0.15});
+    els.forEach(function(el){if(!el.closest('.cover'))io.observe(el);});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
