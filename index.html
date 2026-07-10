@@ -15,7 +15,7 @@
 <style>
 :root {
   --cream:#FFFCE8; --cream-soft:#F7F4E1; --cream-deep:#EAE6D1;
-  --ink:#000000; --terra:#CC5033; --sage:#5A9567; --azure:#077CAA;
+  --ink:#000000; --terra:#CC5033; --sage:#5A9567; --azure:#077CAA; --lh-teal:#0083AA; --lh-sky:#81C0DA; --lh-gold:#F2CE4A;
   --rule:rgba(0,0,0,0.14);
   --sans:"Funnel Display", system-ui, -apple-system, sans-serif;
   --serif:"Libre Caslon Text", "Cormorant Garamond", Georgia, serif;
@@ -98,6 +98,19 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
 .js-loaded [data-reveal][data-delay="7"]{transition-delay:.84s;}
 .js-loaded .rule[data-reveal]{transform:none;width:0;transition:opacity .9s,width .5s cubic-bezier(.16,1,.3,1);}
 .js-loaded .rule[data-reveal].is-visible{width:52px;}
+/* --- The Light House brand palette (sampled from logo) + imagery --- */
+.slide--lhteal{background:var(--lh-teal);color:var(--cream);}
+.slide--lhteal .eyebrow{opacity:0.78;}
+.slide--lhteal .serif{color:var(--lh-gold);}
+.slide--lhaccent .serif{color:var(--lh-teal);}
+.slide--lhaccent .d-title::before{background:var(--lh-teal);}
+.img-panel{width:100%;object-fit:cover;display:block;border:1px solid var(--rule);}
+.carousel{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(255,252,232,0.18);background:rgba(255,252,232,0.05);}
+.carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;}
+.carousel img.is-active{opacity:1;}
+.carousel-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:7px;justify-content:center;z-index:2;}
+.carousel-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,252,232,0.45);transition:background .3s;}
+.carousel-dots span.is-active{background:var(--lh-gold);}
 @media (max-width:760px){
   .slide{padding:56px 26px;min-height:auto;}
   .card-grid,.price-grid,.metric-strip,.two-col{grid-template-columns:1fr !important;}
@@ -180,13 +193,13 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
 </div>
 
 <!-- SLIDE 03 — WHAT WE HEARD -->
-<div class="slide">
+<div class="slide" style="background-image:linear-gradient(100deg,rgba(255,252,232,0.95) 40%,rgba(255,252,232,0.72) 100%),url('img/lh-classroom.jpg');background-size:cover;background-position:center right;">
   <div class="slide-num">03</div>
   <div class="eyebrow" data-reveal>The Starting Point</div>
   <div class="display" data-reveal data-delay="1">A strong foundation.<br>Ready to <span class="serif">build on.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
   <div class="body body-wide" data-reveal data-delay="3">This isn't a rebrand. You already have the logo, the palette, the brand guide — and decades of real, dignified work behind them. The opportunity is to make the collateral match the quality of the care.</div>
-  <div style="margin-top:44px;max-width:680px;" data-reveal data-delay="3">
+  <div style="margin-top:44px;max-width:640px;" data-reveal data-delay="3">
     <div class="eyebrow">What We Heard</div>
     <ul class="deliverable-list" style="margin-top:14px;">
       <li><div class="d-title">A comprehensive range of programs</div><div class="d-body">Special education, transition services, adult day services, employment supports, assistive technology, and community-based services — real depth to tell.</div></li>
@@ -241,36 +254,35 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
 </div>
 
 <!-- SLIDE 07 — OUR APPROACH (PROCESS) -->
-<div class="slide slide--sage">
+<div class="slide slide--lhteal" style="background-image:linear-gradient(rgba(0,131,170,0.86),rgba(0,131,170,0.92)),url('img/lh-greenhouse.jpg');background-size:cover;background-position:center;">
   <div class="slide-num">07</div>
   <div class="eyebrow" data-reveal>Our Approach</div>
   <div class="display-sm" data-reveal data-delay="1">We lead with <span class="serif">strategy.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
   <div class="body body-wide" data-reveal data-delay="3">A clear, four-step path from understanding to hand-off — so nothing gets designed before it's understood.</div>
   <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;" data-reveal data-delay="3">
-    <div style="flex:1;min-width:120px;border-top:2px solid rgba(255,252,232,0.5);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Step 01</div><div style="font-size:20px;margin-top:4px;">Immerse</div><div style="font-size:12.5px;opacity:0.75;margin-top:6px;line-height:1.5;">Understand your voice, programs, and audiences.</div></div>
-    <div style="flex:1;min-width:120px;border-top:2px solid rgba(255,252,232,0.5);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Step 02</div><div style="font-size:20px;margin-top:4px;">Frame</div><div style="font-size:12.5px;opacity:0.75;margin-top:6px;line-height:1.5;">Set the creative framework and copy direction.</div></div>
-    <div style="flex:1;min-width:120px;border-top:2px solid rgba(255,252,232,0.5);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Step 03</div><div style="font-size:20px;margin-top:4px;">Design</div><div style="font-size:12.5px;opacity:0.75;margin-top:6px;line-height:1.5;">Build the collateral system and direct the photography.</div></div>
-    <div style="flex:1;min-width:120px;border-top:2px solid rgba(255,252,232,0.5);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Step 04</div><div style="font-size:20px;margin-top:4px;">Equip</div><div style="font-size:12.5px;opacity:0.75;margin-top:6px;line-height:1.5;">Hand off editable templates your team owns.</div></div>
+    <div style="flex:1;min-width:120px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 01</div><div style="font-size:20px;margin-top:4px;">Immerse</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Understand your voice, programs, and audiences.</div></div>
+    <div style="flex:1;min-width:120px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 02</div><div style="font-size:20px;margin-top:4px;">Frame</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Set the creative framework and copy direction.</div></div>
+    <div style="flex:1;min-width:120px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 03</div><div style="font-size:20px;margin-top:4px;">Design</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Build the collateral system and direct the photography.</div></div>
+    <div style="flex:1;min-width:120px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 04</div><div style="font-size:20px;margin-top:4px;">Equip</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Hand off editable templates your team owns.</div></div>
   </div>
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
 </div>
 
 <!-- SLIDE 08 — OUR APPROACH (PRINCIPLES) -->
-<div class="slide">
+<div class="slide slide--lhaccent">
   <div class="slide-num">08</div>
   <div class="eyebrow" data-reveal>Our Approach</div>
   <div class="display-sm" data-reveal data-delay="1">Craft in <span class="serif">every detail.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
-  <div class="two-col" style="margin-top:36px;gap:48px;" data-reveal data-delay="3">
+  <div class="two-col" style="margin-top:36px;gap:48px;align-items:center;" data-reveal data-delay="3">
     <ul class="deliverable-list">
       <li><div class="d-title">Documentary photography direction</div><div class="d-body">We define the visual approach, brief the photographer, and direct on-shoot — so real program life, not stock, becomes the visual foundation.</div></li>
       <li><div class="d-title">Copy refinement, not filler</div><div class="d-body">Sharpen the words already working; replace the generic. Every line earns warmth, clarity, and dignity.</div></li>
-    </ul>
-    <ul class="deliverable-list">
       <li><div class="d-title">Design as a trust signal</div><div class="d-body">Warmth and credibility treated as design constraints, not afterthoughts.</div></li>
       <li><div class="d-title">Built for independence</div><div class="d-body">Templates and a simple system your internal team can carry forward without us.</div></li>
     </ul>
+    <img class="img-panel" src="img/lh-assistive.jpg" alt="A Light House staff member and a young participant using assistive technology together" style="max-height:440px;height:100%;">
   </div>
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
 </div>
@@ -282,10 +294,18 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
   <div class="display-sm" data-reveal data-delay="1">We've built the exact thing<br>you're asking for — <span class="serif">at scale.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
   <div class="body body-wide" data-reveal data-delay="3">For the U.S. Naval Sea Cadets — a large youth nonprofit — we led a complete brand refresh and built branding and media-training materials for 500+ regional locations: physical collateral, print, and templates each unit still uses today.</div>
-  <div class="metric-strip" style="grid-template-columns:repeat(3,1fr);" data-reveal data-delay="3">
-    <div class="metric"><div class="metric-value">500+</div><div class="metric-label">Regional locations equipped with branding &amp; media-training materials</div></div>
-    <div class="metric"><div class="metric-value">160+</div><div class="metric-label">Media outlets — including AP and Yahoo Finance</div></div>
-    <div class="metric"><div class="metric-value">$800K</div><div class="metric-label">Funding increase from the U.S. Navy following the refresh</div></div>
+  <div class="two-col" style="margin-top:32px;gap:40px;align-items:center;" data-reveal data-delay="3">
+    <div class="carousel" id="sc-carousel">
+      <img class="is-active" src="img/sc-2.png" alt="Sea Cadets brand guidelines — cover">
+      <img src="img/sc-1.png" alt="Sea Cadets brand guidelines — modern logo clear space">
+      <img src="img/sc-3.png" alt="Sea Cadets brand guidelines — color palette">
+      <div class="carousel-dots"><span class="is-active"></span><span></span><span></span></div>
+    </div>
+    <div class="metric-strip" style="grid-template-columns:1fr;gap:2px;">
+      <div class="metric"><div class="metric-value">500+</div><div class="metric-label">Regional locations equipped with branding &amp; media-training materials</div></div>
+      <div class="metric"><div class="metric-value">160+</div><div class="metric-label">Media outlets — including AP and Yahoo Finance</div></div>
+      <div class="metric"><div class="metric-value">$800K</div><div class="metric-label">Funding increase from the U.S. Navy following the refresh</div></div>
+    </div>
   </div>
   <div class="quote-block" data-reveal data-delay="4">
     <div class="quote-text">"In our first year working with this team, they brought us out of obscurity and interest in Sea Cadets has never been higher. Marketing is no longer a stressor for me, but a great opportunity for growth and success."</div>
@@ -322,6 +342,17 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
       entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});
     },{threshold:0.15});
     els.forEach(function(el){if(!el.closest('.cover'))io.observe(el);});
+    var car=document.getElementById('sc-carousel');
+    if(car){
+      var cimgs=car.querySelectorAll('img');
+      var cdots=car.querySelectorAll('.carousel-dots span');
+      var ci=0;
+      setInterval(function(){
+        cimgs[ci].classList.remove('is-active'); if(cdots[ci])cdots[ci].classList.remove('is-active');
+        ci=(ci+1)%cimgs.length;
+        cimgs[ci].classList.add('is-active'); if(cdots[ci])cdots[ci].classList.add('is-active');
+      },3500);
+    }
   }catch(e){}
 })();
 </script>
