@@ -9,6 +9,10 @@
 <meta property="og:title" content="Anecdotal × The Light House — Collateral Refresh Proposal">
 <meta property="og:description" content="A refreshed collateral system for the people and families who depend on The Light House.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://anecdotal-media.github.io/light-house-proposal/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
@@ -108,6 +112,8 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
 .carousel{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(255,252,232,0.18);background:rgba(255,252,232,0.05);}
 .carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;}
 .carousel img.is-active{opacity:1;}
+.carousel--doc{aspect-ratio:4/3;background:rgba(255,252,232,0.06);}
+.carousel--doc img{object-fit:contain;padding:14px;}
 .carousel-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:7px;justify-content:center;z-index:2;}
 .carousel-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,252,232,0.45);transition:background .3s;}
 .carousel-dots span.is-active{background:var(--lh-gold);}
@@ -158,25 +164,25 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
     <span class="wordmark-client" style="border-left:1px solid rgba(255,252,232,0.4);padding-left:12px;">for The Light House</span>
   </div>
   <div>
-    <div class="cover-eyebrow" data-reveal data-delay="1">Brand Collateral Refresh · Niantic, Connecticut</div>
-    <div class="cover-headline" data-reveal data-delay="2">Your care is extraordinary.<br>The materials should be <span class="serif">too.</span></div>
+    <div class="cover-eyebrow" data-reveal data-delay="1" style="font-size:15px;letter-spacing:0.24em;opacity:0.72;margin-bottom:16px;">Brand Collateral Refresh</div>
+    <div class="cover-headline" data-reveal data-delay="2" style="font-size:clamp(32px,4.9vw,60px);">Your care is extraordinary.<br>The materials should be <span class="serif">too.</span></div>
     <div class="cover-sub" data-reveal data-delay="3">A refreshed collateral system for the families, caregivers, school districts, and donors who depend on The Light House — built with the same dignity as the work itself.</div>
   </div>
   <div data-reveal data-delay="4">
-    <div class="cover-meta-label">Prepared for</div>
-    <div class="cover-meta-title">The Light House</div>
-    <div class="cover-meta-date">July 2026 · Confidential</div>
+    <div class="cover-meta-label" style="font-size:14px;letter-spacing:0.2em;margin-bottom:9px;">Prepared for</div>
+    <div class="cover-meta-title" style="font-size:33px;margin-bottom:7px;">The Light House</div>
+    <div class="cover-meta-date" style="font-size:18px;">July 2026 · Confidential</div>
   </div>
 </div>
 
-<!-- SLIDE 02 — ABOUT ANECDOTAL -->
+<!-- SLIDE 02 — ABOUT US -->
 <div class="slide slide--dark">
   <div class="slide-num">02</div>
   <div class="wordmark" data-reveal style="margin-bottom:24px;">
     <svg role="img" aria-label="Anecdotal" height="30" viewBox="0 0 142 28" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cc)"><path fill="rgba(255,252,232,0.92)" d="m28.834 19.95-7.146 7.117v-13.5l7.146-6.15V19.95ZM15.797 6.901v12.983h5.107V13.21l7.33-6.308H15.797Zm-8.972 6.665v13.5l7.146-7.116V7.416l-7.146 6.15ZM.935 6.901v12.983H6.04V13.21l7.33-6.308H.934Zm32.955 6.506c0-4.002 2.983-6.753 6.51-6.753 1.454 0 2.884.492 3.772 1.425l.024-1.179h3.452v13.014h-3.452l-.024-1.179c-.888.933-2.318 1.424-3.773 1.424-3.526 0-6.509-2.75-6.509-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.131 1.252-3.131 3.217 0 1.964 1.331 3.216 3.131 3.216ZM54.946 6.58c3.55 0 5.72 2.162 5.72 5.648v7.686H56.77v-7.538c0-1.4-.666-2.186-1.824-2.186-1.16 0-1.825.786-1.825 2.186v7.538h-3.896v-7.686c0-3.486 2.17-5.647 5.72-5.647Zm6.73 6.876c0-4.1 2.959-6.875 6.756-6.875 3.575 0 6.854 2.43 6.312 7.882H65.35c.37 1.547 1.627 2.48 3.353 2.48 1.38 0 2.564-.59 3.526-1.793l2.515 2.087c-1.455 1.916-3.526 2.996-6.115 2.996-4.167 0-6.953-2.8-6.953-6.777Zm9.468-1.67c-.296-1.326-1.282-2.062-2.737-2.062-1.479 0-2.589.81-3.008 2.062h5.745Zm4.339 1.645c0-4.002 2.885-6.703 6.928-6.703.592 0 1.282.05 2.047.147v3.512a13.837 13.837 0 0 0-1.603-.123c-2.268 0-3.476 1.326-3.476 3.168 0 1.841 1.208 3.142 3.476 3.142.444 0 1.011-.049 1.603-.122v3.535c-.765.098-1.455.148-2.047.148-4.043 0-6.928-2.701-6.928-6.704ZM85 13.407c0-4.002 2.983-6.753 6.509-6.753 1.282 0 2.515.369 3.427 1.105a63.42 63.42 0 0 1-.074-3.118V.933h3.896v18.98h-3.452l-.025-1.178c-.887.933-2.317 1.424-3.772 1.424-3.526 0-6.51-2.75-6.51-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.132 1.252-3.132 3.217 0 1.964 1.332 3.216 3.132 3.216Zm7.889-3.192c0-4.002 3.107-6.85 6.978-6.85 3.871 0 6.977 2.848 6.977 6.85 0 4.003-3.106 6.851-6.977 6.851-3.871 0-6.978-2.848-6.978-6.85Zm6.978 3.242c1.75 0 3.082-1.302 3.082-3.241 0-1.94-1.332-3.242-3.082-3.242-1.751 0-3.082 1.302-3.082 3.242s1.331 3.24 3.082 3.24Zm8.925-6.286h-1.554V6.9h1.554V3.56l3.895-1.252V6.9h1.578v3.487h-1.578l-.024 9.527h-3.896l.025-9.527Zm5.868 3.02c0-4.002 2.983-6.753 6.509-6.753 1.455 0 2.885.492 3.772 1.425l.025-1.179h3.452v13.014h-3.452l-.025-1.179c-.887.933-2.317 1.424-3.772 1.424-3.526 0-6.509-2.75-6.509-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.132 1.252-3.132 3.217 0 1.964 1.332 3.216 3.132 3.216ZM137.17.933h3.896v18.98h-3.896V.934Z"/><path fill="#CC5033" d="m28.834 19.95-7.146 7.117v-13.5l7.146-6.15V19.95ZM15.797 6.901v12.983h5.107V13.21l7.33-6.308H15.797Zm-8.972 6.665v13.5l7.146-7.116V7.416l-7.146 6.15ZM.935 6.901v12.983H6.04V13.21l7.33-6.308H.934Z"/></g><defs><clipPath id="cc"><path fill="#fff" d="M0 0h142v28H0z"/></clipPath></defs></svg>
   </div>
-  <div class="eyebrow" data-reveal data-delay="1">About Anecdotal</div>
-  <div class="display-sm" data-reveal data-delay="2">A nonprofit marketing firm, built by <span class="serif">advertising &amp; film people.</span></div>
+  <div class="eyebrow" data-reveal data-delay="1">About us</div>
+  <div class="display-sm" data-reveal data-delay="2">Story-driven nonprofit marketing from <span class="serif">big brand experts.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
   <div class="body body-wide" data-reveal data-delay="3">After long careers in advertising and film — and years of working together — we started Anecdotal Media four years ago with one aim: to bring big-brand craft to the organizations making a real, positive impact on the world. We built it, deliberately, as a marketing firm for nonprofits.</div>
   <div class="two-col" style="margin-top:36px;gap:44px;" data-reveal data-delay="3">
@@ -185,8 +191,8 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
       <li><div class="d-title">Small and nimble by design</div><div class="d-body">Drawing on our advertising background, we scale through a trusted network of freelancers across the country — and sometimes the globe — sized to each project.</div></li>
     </ul>
     <ul class="deliverable-list">
-      <li><div class="d-title">You work with the founders</div><div class="d-body">Our two founding partners and creative directors are your point people start to finish — we bring on the right specialists, but we never hand you off.</div></li>
-      <li><div class="d-title">Made for nonprofit realities</div><div class="d-body">We're used to partners with enormous passion for their work but limited staff and resources — and we build around that reality.</div></li>
+      <li><div class="d-title">An extension of your team</div><div class="d-body">Our two founding partners and creative directors are your point people start to finish — we bring on the right specialists, but we never hand you off.</div></li>
+      <li><div class="d-title">Made for nonprofit realities</div><div class="d-body">We're used to partners with enormous passion for their mission but limited staff and resources — we know how to build around that reality.</div></li>
     </ul>
   </div>
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
@@ -199,12 +205,13 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
   <div class="display" data-reveal data-delay="1">A strong foundation.<br>Ready to <span class="serif">build on.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
   <div class="body body-wide" data-reveal data-delay="3">This isn't a rebrand. You already have the logo, the palette, the brand guide — and decades of real, dignified work behind them. The opportunity is to make the collateral match the quality of the care.</div>
-  <div style="margin-top:44px;max-width:640px;" data-reveal data-delay="3">
+  <div style="margin-top:44px;max-width:660px;" data-reveal data-delay="3">
     <div class="eyebrow">What We Heard</div>
     <ul class="deliverable-list" style="margin-top:14px;">
-      <li><div class="d-title">A comprehensive range of programs</div><div class="d-body">Special education, transition services, adult day services, employment supports, assistive technology, and community-based services — real depth to tell.</div></li>
-      <li><div class="d-title">An established brand foundation</div><div class="d-body">Existing logo, color palette, and brand identity guide give us the ground to build on — no starting from zero.</div></li>
-      <li><div class="d-title">A mission that earns trust</div><div class="d-body">Dignified, high-quality care for the people and families who depend on you. The story is here; the materials just need to carry it.</div></li>
+      <li><div class="d-title">An established brand foundation</div><div class="d-body">Existing logo, color palette, and brand identity guide give us the ground to build on — no starting from zero. You're happy with your visual identity; you want to better implement it across your print materials.</div></li>
+      <li><div class="d-title">You need a unified ecosystem of collateral and assets</div><div class="d-body">We'll review your existing materials, identify the holes and areas for improvement, and create a cohesive set of brand materials that update them all with distinction.</div></li>
+      <li><div class="d-title">Your materials need to better amplify your existing mission</div><div class="d-body">Dignified, high-quality care for the people and families who depend on you. The story is here; the materials just need to carry it.</div></li>
+      <li><div class="d-title">Photography with heart and polish</div><div class="d-body">You need direction and execution of new, high-quality photography to use across every asset — imagery that aligns with the visual refresh and is emotionally resonant.</div></li>
     </ul>
   </div>
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
@@ -216,95 +223,87 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
   <div class="eyebrow" data-reveal>Discovery</div>
   <div class="display-sm" data-reveal data-delay="1">First, we <span class="serif">listen.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
-  <div class="body body-wide" data-reveal data-delay="3">Great collateral starts with understanding — your organization, your voice, your programs, and the people you serve. Before we design anything, we want to hear from you. Tell us more about what you need; this is where the real work begins.</div>
-  <div style="margin-top:40px;max-width:720px;" data-reveal data-delay="3">
-    <div class="eyebrow">What we'll want to learn</div>
+  <div class="body body-wide" data-reveal data-delay="3">Our first step is to better understand your needs — your organization, your voice, your programs, and the people you serve. Before we design anything, we need to hear from you.</div>
+  <div style="margin-top:40px;max-width:740px;" data-reveal data-delay="3">
+    <div class="eyebrow">What we want to learn</div>
     <ul class="deliverable-list" style="margin-top:14px;">
       <li><div class="d-title">Your audiences &amp; priorities</div><div class="d-body">Who each piece needs to reach — families, caregivers, districts, donors — and what you most need it to do.</div></li>
-      <li><div class="d-title">What's working, what isn't</div><div class="d-body">The materials you rely on today, and where they fall short of the work behind them.</div></li>
+      <li><div class="d-title">What's working, what isn't</div><div class="d-body">The materials you rely on today, and where they fall short of the work behind them. Give us some initial insight into the scope of deliverables you imagine.</div></li>
       <li><div class="d-title">Your goals &amp; timeline</div><div class="d-body">The outcomes that matter, the moments you're planning around, and how you'd like to phase the work.</div></li>
+      <li><div class="d-title">What you're looking for in a partnership</div><div class="d-body">Is there anything that has worked well — or worked poorly — in your previous engagements with creative partners?</div></li>
     </ul>
   </div>
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
 </div>
 
-<!-- SLIDE 05 — STRATEGIC SHIFT -->
-<div class="slide slide--dark">
-  <div class="slide-num">05</div>
-  <div class="eyebrow" data-reveal>The Strategic Shift</div>
-  <div class="display" data-reveal data-delay="1">Trust is earned<br>before anyone <span class="serif">walks in.</span></div>
-  <div class="rule" data-reveal data-delay="2"></div>
-  <div class="body body-wide" data-reveal data-delay="3">For a family weighing where to turn for a child or an adult they love, the first brochure or rack card is the first handshake. For disability services, those materials have to carry two things at once — warmth and competence — in the same glance. The shift we're proposing is small to say and big to feel: from printing brochures to building a collateral system that earns trust on contact.</div>
-  <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
-</div>
-
-<!-- SLIDE 06 — A COLLATERAL SUITE -->
+<!-- SLIDE 05 — A COLLATERAL SUITE -->
 <div class="slide">
-  <div class="slide-num">06</div>
+  <div class="slide-num">05</div>
   <div class="eyebrow" data-reveal>A Cohesive System</div>
   <div class="display-sm" data-reveal data-delay="1">A collateral suite that's <span class="serif">unmistakably yours.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
-  <div class="body" data-reveal data-delay="3">One coherent system — designed from strategy first, mapped to your audiences, and built for your team to keep using.</div>
+  <div class="body body-wide" data-reveal data-delay="3">For a family weighing where to turn for a child or an adult they love, the first brochure or rack card is the first bid for their trust. A coherent system — designed from strategy first, mapped to your audiences, and appropriately transmitting your mission and voice — is invaluable.</div>
   <div class="card-grid" data-reveal data-delay="3">
     <div class="card card--accent-top"><div class="card-num">01</div><div class="card-title">One cohesive system</div><div class="card-body">Brochures, program one-pagers, rack cards, a pocket folder with inserts, and outreach materials — designed as one distinctive suite, not generic-nonprofit.</div></div>
     <div class="card card--accent-top"><div class="card-num">02</div><div class="card-title">Mapped to your audiences</div><div class="card-body">Families, caregivers, school districts, and donors each meet the right piece, with the right message, at the right moment.</div></div>
-    <div class="card card--accent-top"><div class="card-num">03</div><div class="card-title">Yours to keep</div><div class="card-body">Editable templates your team owns, plus documentary photography art direction so every piece feels true to The Light House.</div></div>
+    <div class="card card--accent-top"><div class="card-num">03</div><div class="card-title">Built to grow</div><div class="card-body">Easily editable templates for you to run with, plus an organized asset library of new, quality documentary photography — so every asset feels true to The Light House voice.</div></div>
   </div>
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
 </div>
 
-<!-- SLIDE 07 — OUR APPROACH (PROCESS) -->
+<!-- SLIDE 06 — OUR APPROACH (PROCESS) -->
 <div class="slide slide--lhteal" style="background-image:linear-gradient(rgba(0,131,170,0.86),rgba(0,131,170,0.92)),url('img/lh-greenhouse.jpg');background-size:cover;background-position:center;">
-  <div class="slide-num">07</div>
+  <div class="slide-num">06</div>
   <div class="eyebrow" data-reveal>Our Approach</div>
   <div class="display-sm" data-reveal data-delay="1">We lead with <span class="serif">strategy.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
   <div class="body body-wide" data-reveal data-delay="3">A clear, four-step path from understanding to hand-off — so nothing gets designed before it's understood.</div>
-  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;" data-reveal data-delay="3">
-    <div style="flex:1;min-width:120px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 01</div><div style="font-size:20px;margin-top:4px;">Immerse</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Understand your voice, programs, and audiences.</div></div>
-    <div style="flex:1;min-width:120px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 02</div><div style="font-size:20px;margin-top:4px;">Frame</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Set the creative framework and copy direction.</div></div>
-    <div style="flex:1;min-width:120px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 03</div><div style="font-size:20px;margin-top:4px;">Design</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Build the collateral system and direct the photography.</div></div>
-    <div style="flex:1;min-width:120px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 04</div><div style="font-size:20px;margin-top:4px;">Equip</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Hand off editable templates your team owns.</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:32px;" data-reveal data-delay="3">
+    <div style="flex:1;min-width:150px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 01</div><div style="font-size:20px;margin-top:4px;">Immerse</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Learn your voice, programs, and audiences and collectively identify the target number and specifics of refreshed library assets.</div></div>
+    <div style="flex:1;min-width:150px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 02</div><div style="font-size:20px;margin-top:4px;">Frame</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Set the creative framework of asset specifics with references and mockups alongside copy direction. Build the deliverable timeline and calendar.</div></div>
+    <div style="flex:1;min-width:150px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 03</div><div style="font-size:20px;margin-top:4px;">Design</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Launch new photography and simultaneously begin building the newly designed collateral system for feedback and revisions.</div></div>
+    <div style="flex:1;min-width:150px;border-top:2px solid var(--lh-gold);padding-top:12px;"><div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;">Step 04</div><div style="font-size:20px;margin-top:4px;">Equip</div><div style="font-size:12.5px;opacity:0.8;margin-top:6px;line-height:1.5;">Final reviews of collateral before handoff of the image library and templates for your team to run with in the future.</div></div>
   </div>
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
 </div>
 
-<!-- SLIDE 08 — OUR APPROACH (PRINCIPLES) -->
-<div class="slide slide--lhaccent">
-  <div class="slide-num">08</div>
+<!-- SLIDE 07 — OUR APPROACH (PRINCIPLES) -->
+<div class="slide slide--lhaccent" style="background-image:linear-gradient(100deg,rgba(255,252,232,0.96) 44%,rgba(255,252,232,0.66) 100%),url('img/lh-assistive.jpg');background-size:cover;background-position:center right;">
+  <div class="slide-num">07</div>
   <div class="eyebrow" data-reveal>Our Approach</div>
   <div class="display-sm" data-reveal data-delay="1">Craft in <span class="serif">every detail.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
-  <div class="two-col" style="margin-top:36px;gap:48px;align-items:center;" data-reveal data-delay="3">
-    <ul class="deliverable-list">
-      <li><div class="d-title">Documentary photography direction</div><div class="d-body">We define the visual approach, brief the photographer, and direct on-shoot — so real program life, not stock, becomes the visual foundation.</div></li>
-      <li><div class="d-title">Copy refinement, not filler</div><div class="d-body">Sharpen the words already working; replace the generic. Every line earns warmth, clarity, and dignity.</div></li>
-      <li><div class="d-title">Design as a trust signal</div><div class="d-body">Warmth and credibility treated as design constraints, not afterthoughts.</div></li>
-      <li><div class="d-title">Built for independence</div><div class="d-body">Templates and a simple system your internal team can carry forward without us.</div></li>
-    </ul>
-    <img class="img-panel" src="img/lh-assistive.jpg" alt="A Light House staff member and a young participant using assistive technology together" style="max-height:440px;height:100%;">
-  </div>
+  <ul class="deliverable-list" style="margin-top:34px;max-width:620px;" data-reveal data-delay="3">
+    <li><div class="d-title">Elevated documentary photography</div><div class="d-body">We define the visual approach, brief the photographer, and direct on-shoot — so real program life, not stock, becomes the visual foundation.</div></li>
+    <li><div class="d-title">Clarify your voice across copy</div><div class="d-body">Sharpen the words already working; replace the generic. Every line earns trust, creates clarity, and feels authentic.</div></li>
+    <li><div class="d-title">Design as a trust signal</div><div class="d-body">Warmth and credibility, communicated through a sense of calm and cohesiveness — bringing a unified look and polish to all materials.</div></li>
+    <li><div class="d-title">Built for independence</div><div class="d-body">Templates and an intuitive system your internal team can carry forward with ease.</div></li>
+  </ul>
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
 </div>
 
-<!-- SLIDE 09 — WHY ANECDOTAL -->
+<!-- SLIDE 08 — SEA CADETS CASE STUDY -->
 <div class="slide slide--dark">
-  <div class="slide-num">09</div>
-  <div class="eyebrow" data-reveal>Why Anecdotal</div>
-  <div class="display-sm" data-reveal data-delay="1">We've built the exact thing<br>you're asking for — <span class="serif">at scale.</span></div>
+  <div class="slide-num">08</div>
+  <div class="eyebrow" data-reveal>Sea Cadets Case Study</div>
+  <div class="display-sm" data-reveal data-delay="1">We just built a refreshed asset ecosystem<br>and templates <span class="serif">at scale.</span></div>
   <div class="rule" data-reveal data-delay="2"></div>
-  <div class="body body-wide" data-reveal data-delay="3">For the U.S. Naval Sea Cadets — a large youth nonprofit — we led a complete brand refresh and built branding and media-training materials for 500+ regional locations: physical collateral, print, and templates each unit still uses today.</div>
-  <div class="two-col" style="margin-top:32px;gap:40px;align-items:center;" data-reveal data-delay="3">
-    <div class="carousel" id="sc-carousel">
-      <img class="is-active" src="img/sc-2.png" alt="Sea Cadets brand guidelines — cover">
-      <img src="img/sc-1.png" alt="Sea Cadets brand guidelines — modern logo clear space">
-      <img src="img/sc-3.png" alt="Sea Cadets brand guidelines — color palette">
-      <div class="carousel-dots"><span class="is-active"></span><span></span><span></span></div>
+  <div class="body body-wide" data-reveal data-delay="3">For our client the U.S. Naval Sea Cadet Corps — a large youth nonprofit — we led a complete brand-identity refresh and built a unified, rebranded ecosystem for 500+ regional units: physical collateral, print materials, and templates each unit still uses today.</div>
+  <div class="two-col" style="margin-top:30px;gap:28px;align-items:stretch;" data-reveal data-delay="3">
+    <div class="carousel carousel--doc">
+      <img class="is-active" src="img/sc-coll-2.jpg" alt="Sea Cadets collateral 2">
+      <img src="img/sc-coll-3.jpg" alt="Sea Cadets collateral 3">
+      <img src="img/sc-coll-6.jpg" alt="Sea Cadets collateral 6">
+      <img src="img/sc-coll-5.jpg" alt="Sea Cadets collateral 5">
+      <div class="carousel-dots"><span class="is-active"></span><span></span><span></span><span></span></div>
     </div>
-    <div class="metric-strip" style="grid-template-columns:1fr;gap:2px;">
-      <div class="metric"><div class="metric-value">500+</div><div class="metric-label">Regional locations equipped with branding &amp; media-training materials</div></div>
-      <div class="metric"><div class="metric-value">160+</div><div class="metric-label">Media outlets — including AP and Yahoo Finance</div></div>
-      <div class="metric"><div class="metric-value">$800K</div><div class="metric-label">Funding increase from the U.S. Navy following the refresh</div></div>
+    <div class="carousel carousel--doc">
+      <img class="is-active" src="img/sc-coll-4.jpg" alt="Sea Cadets collateral 4">
+      <img src="img/sc-coll-1.jpg" alt="Sea Cadets collateral 1">
+      <img src="img/sc-coll-7.jpg" alt="Sea Cadets collateral 7">
+      <img src="img/sc-coll-8.jpg" alt="Sea Cadets collateral 8">
+      <img src="img/sc-coll-9.jpg" alt="Sea Cadets collateral 9">
+      <div class="carousel-dots"><span class="is-active"></span><span></span><span></span><span></span><span></span></div>
     </div>
   </div>
   <div class="quote-block" data-reveal data-delay="4">
@@ -314,13 +313,14 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
   <div class="slide-footer"><span>The Light House · Anecdotal Media Proposal</span></div>
 </div>
 
-<!-- SLIDE 10 — CLOSING -->
+<!-- SLIDE 09 — CLOSING -->
 <div class="cover slide--dark">
   <div class="wordmark" data-reveal>
     <svg role="img" aria-label="Anecdotal" height="24" viewBox="0 0 142 28" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cb)"><path fill="rgba(255,252,232,0.6)" d="m28.834 19.95-7.146 7.117v-13.5l7.146-6.15V19.95ZM15.797 6.901v12.983h5.107V13.21l7.33-6.308H15.797Zm-8.972 6.665v13.5l7.146-7.116V7.416l-7.146 6.15ZM.935 6.901v12.983H6.04V13.21l7.33-6.308H.934Zm32.955 6.506c0-4.002 2.983-6.753 6.51-6.753 1.454 0 2.884.492 3.772 1.425l.024-1.179h3.452v13.014h-3.452l-.024-1.179c-.888.933-2.318 1.424-3.773 1.424-3.526 0-6.509-2.75-6.509-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.131 1.252-3.131 3.217 0 1.964 1.331 3.216 3.131 3.216ZM54.946 6.58c3.55 0 5.72 2.162 5.72 5.648v7.686H56.77v-7.538c0-1.4-.666-2.186-1.824-2.186-1.16 0-1.825.786-1.825 2.186v7.538h-3.896v-7.686c0-3.486 2.17-5.647 5.72-5.647Zm6.73 6.876c0-4.1 2.959-6.875 6.756-6.875 3.575 0 6.854 2.43 6.312 7.882H65.35c.37 1.547 1.627 2.48 3.353 2.48 1.38 0 2.564-.59 3.526-1.793l2.515 2.087c-1.455 1.916-3.526 2.996-6.115 2.996-4.167 0-6.953-2.8-6.953-6.777Zm9.468-1.67c-.296-1.326-1.282-2.062-2.737-2.062-1.479 0-2.589.81-3.008 2.062h5.745Zm4.339 1.645c0-4.002 2.885-6.703 6.928-6.703.592 0 1.282.05 2.047.147v3.512a13.837 13.837 0 0 0-1.603-.123c-2.268 0-3.476 1.326-3.476 3.168 0 1.841 1.208 3.142 3.476 3.142.444 0 1.011-.049 1.603-.122v3.535c-.765.098-1.455.148-2.047.148-4.043 0-6.928-2.701-6.928-6.704ZM85 13.407c0-4.002 2.983-6.753 6.509-6.753 1.282 0 2.515.369 3.427 1.105a63.42 63.42 0 0 1-.074-3.118V.933h3.896v18.98h-3.452l-.025-1.178c-.887.933-2.317 1.424-3.772 1.424-3.526 0-6.51-2.75-6.51-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.132 1.252-3.132 3.217 0 1.964 1.332 3.216 3.132 3.216Zm7.889-3.192c0-4.002 3.107-6.85 6.978-6.85 3.871 0 6.977 2.848 6.977 6.85 0 4.003-3.106 6.851-6.977 6.851-3.871 0-6.978-2.848-6.978-6.85Zm6.978 3.242c1.75 0 3.082-1.302 3.082-3.241 0-1.94-1.332-3.242-3.082-3.242-1.751 0-3.082 1.302-3.082 3.242s1.331 3.24 3.082 3.24Zm8.925-6.286h-1.554V6.9h1.554V3.56l3.895-1.252V6.9h1.578v3.487h-1.578l-.024 9.527h-3.896l.025-9.527Zm5.868 3.02c0-4.002 2.983-6.753 6.509-6.753 1.455 0 2.885.492 3.772 1.425l.025-1.179h3.452v13.014h-3.452l-.025-1.179c-.887.933-2.317 1.424-3.772 1.424-3.526 0-6.509-2.75-6.509-6.752Zm7.027 3.216c1.775 0 3.082-1.252 3.082-3.216 0-1.964-1.307-3.217-3.082-3.217-1.8 0-3.132 1.252-3.132 3.217 0 1.964 1.332 3.216 3.132 3.216ZM137.17.933h3.896v18.98h-3.896V.934Z"/><path fill="#CC5033" d="m28.834 19.95-7.146 7.117v-13.5l7.146-6.15V19.95ZM15.797 6.901v12.983h5.107V13.21l7.33-6.308H15.797Zm-8.972 6.665v13.5l7.146-7.116V7.416l-7.146 6.15ZM.935 6.901v12.983H6.04V13.21l7.33-6.308H.934Z"/></g><defs><clipPath id="cb"><path fill="#fff" d="M0 0h142v28H0z"/></clipPath></defs></svg>
   </div>
   <div>
     <div class="cover-headline" data-reveal data-delay="2">Thank <span class="serif">you.</span></div>
+    <div class="cover-sub" data-reveal data-delay="3" style="margin-top:14px;">Let's discuss next steps.</div>
   </div>
   <div data-reveal data-delay="3">
     <div class="cover-meta-label">Prepared by</div>
@@ -342,17 +342,19 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
       entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});
     },{threshold:0.15});
     els.forEach(function(el){if(!el.closest('.cover'))io.observe(el);});
-    var car=document.getElementById('sc-carousel');
-    if(car){
-      var cimgs=car.querySelectorAll('img');
-      var cdots=car.querySelectorAll('.carousel-dots span');
-      var ci=0;
-      setInterval(function(){
-        cimgs[ci].classList.remove('is-active'); if(cdots[ci])cdots[ci].classList.remove('is-active');
-        ci=(ci+1)%cimgs.length;
-        cimgs[ci].classList.add('is-active'); if(cdots[ci])cdots[ci].classList.add('is-active');
-      },3500);
-    }
+    document.querySelectorAll('.carousel').forEach(function(car,k){
+      var ci=car.querySelectorAll('img');
+      var cd=car.querySelectorAll('.carousel-dots span');
+      if(ci.length<2)return;
+      var idx=0;
+      setTimeout(function(){
+        setInterval(function(){
+          ci[idx].classList.remove('is-active'); if(cd[idx])cd[idx].classList.remove('is-active');
+          idx=(idx+1)%ci.length;
+          ci[idx].classList.add('is-active'); if(cd[idx])cd[idx].classList.add('is-active');
+        },3600);
+      },k*1400);
+    });
   }catch(e){}
 })();
 </script>
